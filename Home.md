@@ -12,7 +12,7 @@ This extension aims to solve these problems.
 | [Hash functions][hash]                          | md5, sha1, sha3 (more comming soon) |
 | [Message authentication codes][mac]             | HMAC, Two-Track-MAC (more comming soon) |
 | [Block ciphers][block_cipher]                   | AES (more comming soon) |
-| [Cipher modes of operation][cipher_mode]        | ECB (more comming soon) |
+| [Cipher modes of operation][cipher_mode]        | ECB, CBC (more comming soon) |
 | [Stream ciphers][stream_cipher]                 | Sosemanuk (more comming soon) |
 | [Authenticated encryption schemes][auth_cipher] | CCM, EAX, GCM, Generic |
 
