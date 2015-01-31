@@ -13,7 +13,7 @@ This extension aims to solve these problems.
 | [Message authentication codes][mac]             | HMAC, Two-Track-MAC (more comming soon) |
 | [Block ciphers][block_cipher]                   | AES (more comming soon) |
 | [Cipher modes of operation][cipher_mode]        | ECB, CBC, CFB, OFB, CTR |
-| [Stream ciphers][stream_cipher]                 | Sosemanuk (more comming soon) |
+| [Stream ciphers][stream_cipher]                 | Sosemanuk, Salsa20 (more comming soon) |
 | [Authenticated encryption schemes][auth_cipher] | CCM, EAX, GCM, Generic |
 
 ## Installation
