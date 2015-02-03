@@ -88,4 +88,10 @@ You can create your own block cipher class by implementing the `Cryptopp\BlockCi
 
 ## Block cipher classes
 
-Todo
+### AES
+
+The **Advanced Encryption Standard** (AES) is based on the *Rijndael* cipher developed by two Belgian cryptographers, Joan Daemen and Vincent Rijmen. This is the recommended block cipher.
+
+  * **Class :** `Cryptopp\BlockCipherAes`
+  * **Block size :** 128 bits (16 bytes)
+  * **Key size :** 128 bits (16 bytes), 192 bits (24 bytes) or 256 bits (32 bytes)
