@@ -153,4 +153,43 @@ You can create your own cipher mode of operation class by implementing the `Cryp
 
 ## Cipher mode classes
 
-Todo
+### ECB
+
+The simplest of the encryption modes is the **electronic codebook** (ECB) mode. The message is divided into blocks, and each block is encrypted separately.
+
+  * **Class :** `Cryptopp\SymmetricModeEcb`
+  * **IV size :** 0
+  * **Data padding required :** Yes
+
+### CBC
+
+**Cipher-block chaining** (CBC) mode of operation.
+
+  * **Class :** `Cryptopp\SymmetricModeCbc`
+  * **IV size :** Block size of the underlying cipher (eg: 16 bytes for AES)
+  * **Data padding required :** Yes
+
+### CFB
+
+The **cipher feedback** (CFB) mode, a close relative of *CBC*, makes a block cipher into a self-synchronizing stream cipher.
+
+  * **Class :** `Cryptopp\SymmetricModeCfb`
+  * **IV size :** Block size of the underlying cipher (eg: 16 bytes for AES)
+  * **Data padding required :** No
+
+### OFB
+
+The **output feedback** (OFB) mode makes a block cipher into a synchronous stream cipher.
+
+  * **Class :** `Cryptopp\SymmetricModeOfb`
+  * **IV size :** Block size of the underlying cipher (eg: 16 bytes for AES)
+  * **Data padding required :** No
+
+### CTR
+
+Like *OFB*, **counter** (CTR) mode turns a block cipher into a stream cipher. It generates the next keystream block by encrypting successive values of a "counter".
+This is generally the recommended mode of operation.
+
+  * **Class :** `Cryptopp\SymmetricModeCtr`
+  * **IV size :** Block size of the underlying cipher (eg: 16 bytes for AES)
+  * **Data padding required :** No
