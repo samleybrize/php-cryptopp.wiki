@@ -106,4 +106,30 @@ You can create your own MAC class by implementing the `Cryptopp\MacInterface` in
 
 ## MAC classes
 
-Todo
+### HMAC
+
+A **keyed-hash message authentication code** (HMAC) is a specific construction for calculating a message authentication code (MAC) involving a cryptographic hash function in combination with a secret cryptographic key.
+The cryptographic strength of the HMAC depends upon the cryptographic strength of the underlying hash function, the size of its hash output, and on the size and quality of the key.
+
+  * **Class :** `Cryptopp\MacHmac`
+    * Constructor accepts any instance of `Cryptopp\HashInterface`
+  * **Digest size :** Digest size of the underlying hash function (eg: 20 bytes for SHA1)
+  * **Key size :** any
+    * Recommended key size is the digest size
+    * Key size shorter than digest size decrease security
+    * Key size larger than digest size does not increase security
+
+Note that although SHA3 can be used, there is not any standard for HMAC-SHA3 so the correctness of the generated tag cannot be guaranteed and is subject to change if an official standard is published.
+
+```php
+$hash = new Cryptopp\HashSha1();
+$hmac = new Cryptopp\MacHmac($hash);
+```
+
+### Two-Track-MAC
+
+The *Two-Track-MAC* algorithm is based on the *RIPEMD-160* hash function.
+
+  * **Class :** `Cryptopp\MacTwoTrackMac`
+  * **Digest size :** 160 bits (20 bytes)
+  * **Key size :** 160 bits (20 bytes)
