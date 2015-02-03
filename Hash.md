@@ -119,26 +119,6 @@ In 2005, cryptanalysts found attacks on SHA-1 suggesting that the algorithm migh
 
 SHA-3, a subset of the cryptographic primitive family *Keccak*, is a cryptographic hash function designed by Guido Bertoni, Joan Daemen, Michaël Peeters, and Gilles Van Assche.
 On October 2012, *Keccak* was selected as the winner of the *NIST* hash function competition.
-### MD5
-
-The **Message Digest 5** (MD5) algorithm is a widely used cryptographic hash function commonly used to verify data integrity.
-In 2004 it was shown that MD5 is not collision resistant, and more serious flaws were discovered. The use of MD5 for security purposes is strongly discouraged.
-
-  * **Class :** `Cryptopp\HashMd5`
-  * **Digest size :** 128 bits (16 bytes)
-
-### SHA1
-
-The **Secure Hash Algorithm 1** (SHA1) is a cryptographic hash function is the most widely used of the existing SHA hash functions, and is employed in several widely used applications and protocols.
-In 2005, cryptanalysts found attacks on SHA-1 suggesting that the algorithm might not be secure enough for ongoing use. Thus, the use of SHA1 for security purposes is discouraged.
-
-  * **Class :** `Cryptopp\HashSha1`
-  * **Digest size :** 160 bits (20 bytes)
-
-### SHA3
-
-SHA-3, a subset of the cryptographic primitive family *Keccak*, is a cryptographic hash function designed by Guido Bertoni, Joan Daemen, Michaël Peeters, and Gilles Van Assche.
-On October 2012, *Keccak* was selected as the winner of the *NIST* hash function competition.
 
 #### SHA3-224
   * **Class :** `Cryptopp\HashSha3_224`
