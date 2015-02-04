@@ -99,4 +99,35 @@ You can create your own stream cipher class by implementing the `Cryptopp\Stream
 
 ## Stream cipher classes
 
-Todo
+### Sosemanuk
+
+Sosemanuk is a stream cipher developed by Come Berbain, Olivier Billet, Anne Canteaut, Nicolas Courtois, Henri Gilbert, Louis Goubin, Aline Gouget, Louis Granboulan, Cédric Lauradoux, Marine Minier, Thomas Pornin and Hervé Sibert.
+
+  * **Class :** `Cryptopp\StreamCipherSosemanuk`
+  * **Key size :** 1 to 32 bytes
+    * Recommended key length is 128 bits (16 bytes) as the guaranteed security is only 128 bits
+  * **IV size :** 128 bits (16 bytes)
+
+### Panama
+
+Panama is a cryptography primitive which can be used both as a hash function and a stream cipher. It was designed by Joan Daemen and Craig Clapp.
+
+  * **Class :** `Cryptopp\StreamCipherPanama`
+  * **Key size :** 256 bits (32 bytes)
+  * **IV size :** 256 bits (32 bytes)
+
+### Salsa20
+
+Salsa20 is a stream cipher submitted by Daniel J. Bernstein.
+
+  * **Class :** `Cryptopp\StreamCipherSalsa20`
+  * **Key size :** 128 bits (16 bytes) or 256 bits (32 bytes)
+  * **IV size :** 64 bits (8 bytes)
+
+### XSalsa20
+
+XSalsa20 is a stream cipher based upon Salsa20 but with a much longer IV : 192 bits instead of 64 bits.
+
+  * **Class :** `Cryptopp\StreamCipherXSalsa20`
+  * **Key size :** 256 bits (32 bytes)
+  * **IV size :** 192 bits (24 bytes)
