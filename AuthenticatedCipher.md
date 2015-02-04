@@ -163,4 +163,79 @@ You can create your own authenticated cipher mode class by implementing the `Cry
 
 ## Authenticated cipher mode classes
 
-Todo
+### GCM
+
+**Galois/Counter Mode** (GCM) is a mode of operation for symmetric key cryptographic block ciphers that has been widely adopted because of its efficiency and performance.
+This is the recommended authenticated mode of operation.
+
+Requires a 128 bits block cipher such as AES.
+
+  * **Class :** `Cryptopp\AuthenticatedSymetricCipherGcm`
+  * **Key size :** Key length of the underlying cipher
+  * **IV size :** 1 to 2^64 bits (2 305 843 009 213 693 952 bytes). Recommended size is 96 bits (12 bytes).
+  * **AAD size :** at most 2^64 bits (2 305 843 009 213 693 952 bytes)
+  * **Plain text size :** at most 2^39 - 256 bits (68 719 476 704 bytes)
+  * **MAC tag size :** 128 bits (16 bytes)
+  * **Data padding required :** No
+
+### EAX
+
+EAX mode is a mode of operation for cryptographic block ciphers. The block cipher primitive is used in *CTR* mode for encryption and as *OMAC* for authentication.
+
+  * **Class :** `Cryptopp\AuthenticatedSymetricCipherEax`
+  * **Key size :** Key length of the underlying cipher
+  * **IV size :** any
+  * **AAD size :** any
+  * **Plain text size :** any
+  * **MAC tag size :** Block size of the cipher (eg: 16 bytes for AES)
+  * **Data padding required :** No
+
+### CCM
+
+**Counter with CBC-MAC** mode (CCM) is a mode of operation for cryptographic block ciphers.
+
+Requires a 128 bits block cipher such as AES.
+
+  * **Class :** `Cryptopp\AuthenticatedSymetricCipherCcm`
+  * **Key size :** Key length of the underlying cipher
+  * **IV size :** 7, 8, 9, 10, 11, 12 or 13 bytes
+  * **AAD size :** at most 2^64 - 1 bits
+  * **Plain text size :** at most 2^64 - 1 bits
+  * **MAC tag size :** 4, 6, 8, 10, 12, 14 or 16 bytes
+  * **Data padding required :** No
+
+CCM mode has some particularities : the MAC tag size and the need to specify data lengths.
+
+The MAC tag size is 16 bytes by default, but you can specify one of the other supported sizes (see above) with the `setDigestSize()` method.
+Modifying this size does not truncate the resulting tag but modify the way it is computed, so you have to set the same size at decryption time.
+
+```php
+$o = Cryptopp\AuthenticatedSymetricCipherCcm(new Cryptopp\BlockCipherAes());
+$o->setKey("...");
+$o->setIv("...");
+
+echo $o->encrypt("123456"); // output "aaaaaaaaaaaaaaaa"
+
+$o->setDigestSize(12);
+echo $o->encrypt("123456"); // output "bbbbbbbbbbbb"
+
+```
+
+CCM mode requires that data lengths are known in advance. You can specify it with the `specifyDataSize()` method.
+The first param is the data length, the second param is the additional authenticated data length. One or the other can be equal to 0.
+If you don't encrypt/decrypt the exact amount of bytes you have specified, a `Cryptopp\CryptoppException` exception is thrown.
+
+```php
+$o = Cryptopp\AuthenticatedSymetricCipherCcm(new Cryptopp\BlockCipherAes());
+$o->setKey("...");
+$o->setIv("...");
+
+$o->specifyDataSize(9, 0);
+$o->encrypt("123456789");
+$o->finalizeEncryption();
+
+$o->specifyDataSize(9, 3);
+$o->addEncryptionAdditionalData("123");
+$o->encrypt("123456789");
+$o->finalizeEncryption();
+```
