@@ -109,7 +109,7 @@ You can create your own MAC class by implementing the `Cryptopp\MacInterface` in
 ### HMAC
 
 A **keyed-hash message authentication code** (HMAC) is a specific construction for calculating a message authentication code (MAC) involving a cryptographic hash function in combination with a secret cryptographic key.
-The cryptographic strength of the HMAC depends upon the cryptographic strength of the underlying hash function, the size of its hash output, and on the size and quality of the key.
+The cryptographic strength of the HMAC depends upon the cryptographic strength of the underlying hash function, the size of its hash output, and on the size and quality of the key. This is one of the most used MAC algorithm.
 
   * **Class :** `Cryptopp\MacHmac`
     * Constructor accepts any instance of `Cryptopp\HashInterface`
