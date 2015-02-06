@@ -50,7 +50,7 @@ $o->decrypt("...");
 $macTag = $o->finalizeDecryption();
 ```
 
-When you decrypt data, you have to verify that the MAC tag is identical to the one you received with encrypted data. **Don't use the `==` operator**! Use the `hash_equals()` PHP function instead.
+When you decrypt data, you have to verify that the MAC tag is identical to the one you received with encrypted data. **Don't use the `==` operator**! Use the `Cryptopp\DigestUtils::equals()` function instead.
 
 ```php
 $macTag1 = "...";
@@ -63,12 +63,10 @@ if ($macTag1 == $macTag2) {
 }
 
 // Do this!
-if (hash_equals($macTag1, $macTag2)) {
+if (Cryptopp\DigestUtils::equals($macTag1, $macTag2)) {
     // MAC tags are identical
 }
 ```
-
-`hash_equals()` is a PHP function that comes with PHP 5.6. `php-cryptopp` make it available for older versions.
 
 ### Additional authenticated data
 
